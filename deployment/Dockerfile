@@ -1,6 +1,6 @@
 # Stage 0
 # Copying necessary files and installing NPM packages
-FROM node:24.19.0-alpine AS base
+FROM node:26.13.1-alpine AS base
 
 WORKDIR /app
 COPY development/ ./
@@ -24,7 +24,7 @@ CMD npm test
 
 # Stage 3
 # Production run
-FROM caddy:2.11.4-alpine AS production
+FROM caddy:2.11.9-alpine AS production
 
 VOLUME /data
 ENV XDG_CONFIG_HOME /data/config
